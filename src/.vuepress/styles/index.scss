@@ -46,6 +46,12 @@ html[data-theme] blockquote {
   background-color: var(--theme-color-mask);
 }
 
+details.hint-container[data-callout] > summary {
+  margin-block: 0.75rem;
+  cursor: pointer;
+  list-style-position: inside;
+}
+
 // 修改 `标记` 样式
 html[data-theme] mark {
   border-radius: 2px;

@@ -137,6 +137,8 @@ export default hopeTheme({
 
         // MarkDown文件增强-vuepress-plugin-md-enhance
         mdEnhance: {
+            // [!type] 由 obsidianCalloutsPlugin 解析，避免 GFM Alert 抢先匹配。
+            alert: false,
             align: true,
             attrs: true,
 
