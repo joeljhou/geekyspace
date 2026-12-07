@@ -1,5 +1,19 @@
 ---
 title: Obsidian 标注用法与示例
+shortTitle: Obsidian 标注
+description: 用可复制的 Markdown 示例演示 Obsidian 标注的自定义标题、折叠、嵌套、内置类型和别名。
+icon: article
+cover:
+author: 流浪码客
+isOriginal: true
+sticky: false
+star: false
+date: 2026-12-07
+category: 开发实践
+tags:
+  - obsidian
+  - Markdown
+  - 标注
 article: false
 comment: false
 ---

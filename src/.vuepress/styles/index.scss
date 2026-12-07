@@ -1,3 +1,5 @@
+@use "obsidian-callouts";
+
 // fix：解决新版Chrome字体加粗
 body {
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
@@ -44,12 +46,6 @@ html[data-theme] blockquote {
   padding: 10px 15px;
   color: var(--text-color);
   background-color: var(--theme-color-mask);
-}
-
-details.hint-container[data-callout] > summary {
-  margin-block: 0.75rem;
-  cursor: pointer;
-  list-style-position: inside;
 }
 
 // 修改 `标记` 样式
