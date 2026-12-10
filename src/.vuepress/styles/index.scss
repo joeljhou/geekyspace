@@ -88,6 +88,13 @@ html[data-theme] {
   // 兼容从 Obsidian 粘贴的 HTML 边框。
   --background-modifier-border: var(--border-color);
 
+  // 外层图示居中，限宽包含边框和内边距。
+  > div[style*="var(--background-modifier-border"] {
+    box-sizing: border-box;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
   // 行内代码沿用 Typora Vue 字色，链接优先使用链接颜色。
   code:not(pre code, table code) {
     padding: 0.1rem 0.4rem;
