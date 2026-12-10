@@ -1,13 +1,9 @@
 // client.ts   ---> 客户端配置文件
-// @ts-ignore
 import {defineGiscusConfig} from 'vuepress-plugin-comment2/client'
-// @ts-ignore
 import {defineClientConfig} from "vuepress/client";
 import {definePhotoSwipeConfig} from "@vuepress/plugin-photo-swipe/client";
 
-/**
- * // 设置评论插件Giscus客户端选项：https://giscus.app/zh-CN
- */
+/** 设置评论插件Giscus客户端选项：https://giscus.app/zh-CN */
 defineGiscusConfig({
     repo: 'joeljhou/geekyspace',
     repoId: 'R_kgDOK4fo4g',

@@ -58,6 +58,38 @@ html[data-theme] mark {
   background-color: var(--theme-color-mask);
 }
 
+// 正文行内代码用橙色，表格内的行内代码保留原配色。
+.theme-hope-content code:not(pre code, table code) {
+  padding: 0.1rem 0.25rem;
+  border-radius: 4px;
+
+  html[data-theme="light"] & {
+    color: #d9712b;
+    background-color: #f8f8f8;
+  }
+
+  html[data-theme="dark"] & {
+    color: #eab687;
+    background-color: #292c33;
+  }
+
+  &:is(a code) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}
+
+html[data-theme="dark"] .theme-hope-content table {
+  code:not(pre code) {
+    color: var(--text-color);
+    background-color: color-mix(in srgb, var(--text-color) 12%, transparent);
+  }
+
+  a code:not(pre code) {
+    color: color-mix(in srgb, var(--theme-color) 65%, var(--text-color));
+  }
+}
+
 // 修改内嵌 SVG 图片样式
 img[src^="data:image/svg+xml" i] {
   // 正文按原比例缩放，窄屏上随正文收窄。
@@ -93,26 +125,49 @@ img[src^="data:image/svg+xml" i] {
 
 // 修改 “表格” 样式
 table {
-  // 默认情况下，“表格” 宽度不会占满整个屏幕，这里设置为 100%
-  display: inline-table;
-  //width: 100%;
+  // 小表格随内容定宽，宽表格在正文范围内横向滚动。
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
   border-radius: 1px;
   margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+
+  th, td {
+    padding: 0.4rem 0.75rem;
+  }
 
   th {
     text-align: left;
     color: #fff;
     background-color: var(--theme-color-dark);
+
+    html[data-theme="dark"] & {
+      background-color: color-mix(in srgb, var(--theme-color-dark) 36%, var(--bg-color));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
   }
 
-  tr:nth-child(odd) {
+  // 桌面优先在单元格内换行，手机保留完整的长标识符供横向滚动查看。
+  @media (min-width: 720px) {
+    th, td, code {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  tbody tr:nth-child(odd) {
     background-color: var(--theme-color-mask);
   }
 
-  // 鼠标悬停时改变行颜色
-  tr:hover {
-    color: var(--theme-color);
-
+  // 鼠标悬停时突出当前行。
+  tbody tr:hover {
     html[data-theme=light] & {
       background-color: #ebebeb;
     }
