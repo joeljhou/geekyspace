@@ -8,21 +8,29 @@ body {
   font-size: 16px;
 }
 
-// 夜间的导航、侧栏和正文共用页面底色。
+// 深浅色共用布局，颜色集中在这里切换。
 html[data-theme="dark"] {
-  --bg-color: #22272e;
+  --bg-color: #2b323c;
   --navbar-bg-color: var(--bg-color);
   --sidebar-bg-color: var(--bg-color);
   --bg-color-back: var(--bg-color);
-  --bg-color-float: #2b313a;
+  --bg-color-float: #343c47;
   --text-color: #e6edf3;
   --grey3: var(--text-color);
   --dark-grey: var(--text-color);
   --light-grey: var(--text-color);
+  --inline-code-color: #f3b37f;
+  --inline-code-bg: #39424e;
+  --svg-preview-overlay: #080d15;
+  --table-header-bg: color-mix(in srgb, var(--theme-color-dark) 36%, var(--bg-color));
+  --table-row-hover-bg: #353e49;
 }
 
 html[data-theme="light"] {
   --light-grey: #2c3e50;
+  --inline-code-color: #e96900;
+  --inline-code-bg: #f8f8f8;
+  --table-row-hover-bg: #ebebeb;
 }
 
 // 导航栏
@@ -47,19 +55,13 @@ html[data-theme="light"] {
   }
 }
 
-// 设置博客上边距
+// 博客页布局
 .blog-page-wrapper {
   margin-top: 20px;
 }
 
-// 夜间稍微提亮项目卡片背景。
 html[data-theme="dark"] .vp-project-panel .vp-project-card {
   background-image: linear-gradient(#ffffff0d, #ffffff0d);
-}
-
-// 让从 Obsidian 粘贴的 HTML 使用博客的边框色。
-.theme-hope-content {
-  --background-modifier-border: var(--border-color);
 }
 
 // 引用和高亮共用主题底色。
@@ -82,24 +84,22 @@ html[data-theme] {
   }
 }
 
-// 正文行内代码，链接优先使用链接颜色。
-.theme-hope-content code:not(pre code, table code) {
-  padding: 0.1rem 0.4rem;
+.theme-hope-content {
+  // 兼容从 Obsidian 粘贴的 HTML 边框。
+  --background-modifier-border: var(--border-color);
 
-  html[data-theme] & {
-    background-color: rgb(255 145 70 / 5%);
+  // 行内代码沿用 Typora Vue 字色，链接优先使用链接颜色。
+  code:not(pre code, table code) {
+    padding: 0.1rem 0.4rem;
 
-    &:is(a code) {
-      color: inherit;
+    html[data-theme] & {
+      color: var(--inline-code-color);
+      background-color: var(--inline-code-bg);
+
+      &:is(a code) {
+        color: inherit;
+      }
     }
-  }
-
-  html[data-theme="light"] & {
-    color: #b34d12;
-  }
-
-  html[data-theme="dark"] & {
-    color: #eab687;
   }
 }
 
@@ -133,22 +133,16 @@ img[src^="data:image/svg+xml" i] {
   }
 }
 
-// 内嵌 SVG 的放大预览遮罩
+// SVG 预览遮罩。
 .pswp:has(.pswp__item[aria-hidden="false"] .pswp__img[src^="data:image/svg+xml" i]) {
-  --pswp-bg: #18212d;
-
-  html[data-theme="dark"] & {
-    --pswp-bg: #080d15;
-  }
+  --pswp-bg: var(--svg-preview-overlay, #18212d);
 }
 
 // Markdown 表格
 table {
-  // 小表格随内容定宽，宽表格在正文范围内横向滚动。
-  display: block;
+  // 沿用主题的表格滚动，宽度限制在正文内。
   width: fit-content;
   max-width: 100%;
-  overflow-x: auto;
   scrollbar-width: thin;
   border-radius: 1px;
   margin: 0;
@@ -159,15 +153,10 @@ table {
     padding: 0.4rem 0.75rem;
   }
 
-  // 表头跟随主题色，夜间与页面背景混合。
   th {
     text-align: left;
     color: #fff;
-    background-color: var(--theme-color-dark);
-
-    html[data-theme="dark"] & {
-      background-color: color-mix(in srgb, var(--theme-color-dark) 36%, var(--bg-color));
-    }
+    background-color: var(--table-header-bg, var(--theme-color-dark));
 
     a {
       color: inherit;
@@ -185,7 +174,7 @@ table {
     text-decoration: inherit;
   }
 
-  // 短代码按内容定宽，长代码在约 32 个等宽字符处换行。
+  // 代码最多占约 32 个等宽字符，夜间链接使用提亮的主题色。
   code:not(pre code) {
     display: inline-block;
     box-sizing: content-box;
@@ -193,35 +182,24 @@ table {
     max-width: 32ch;
     overflow-wrap: anywhere;
     vertical-align: top;
-  }
 
-  // 夜间表格代码使用中性色，代码链接沿用主题色。
-  html[data-theme="dark"] .theme-hope-content & {
-    code:not(pre code) {
+    html[data-theme="dark"] .theme-hope-content & {
       color: var(--text-color);
       background-color: color-mix(in srgb, var(--text-color) 12%, transparent);
-    }
 
-    a code:not(pre code) {
-      color: color-mix(in srgb, var(--theme-color) 65%, var(--text-color));
+      &:is(a code) {
+        color: color-mix(in srgb, var(--theme-color) 65%, var(--text-color));
+      }
     }
   }
 
   // 斑马纹和悬停高亮用于区分表格行。
-  tbody tr {
-    &:nth-child(odd) {
-      background-color: var(--theme-color-mask);
-    }
+  tbody tr:nth-child(odd) {
+    background-color: var(--theme-color-mask);
+  }
 
-    &:hover {
-      html[data-theme="light"] & {
-        background-color: #ebebeb;
-      }
-
-      html[data-theme="dark"] & {
-        background-color: #30363d;
-      }
-    }
+  html[data-theme] & tbody tr:hover {
+    background-color: var(--table-row-hover-bg);
   }
 
   // 只保留横向分隔线。
