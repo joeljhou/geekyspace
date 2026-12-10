@@ -26,6 +26,9 @@ importers:
       '@vuepress/plugin-google-analytics':
         specifier: 2.0.0-rc.21
         version: 2.0.0-rc.21(vuepress@2.0.0-rc.9(@vuepress/bundler-vite@2.0.0-rc.9(@types/node@24.13.3)(sass@1.77.2))(vue@3.4.27))
+      '@vuepress/plugin-photo-swipe':
+        specifier: 2.0.0-rc.21
+        version: 2.0.0-rc.21(vuepress@2.0.0-rc.9(@vuepress/bundler-vite@2.0.0-rc.9(@types/node@24.13.3)(sass@1.77.2))(vue@3.4.27))
       '@vuepress/plugin-redirect':
         specifier: 2.0.0-rc.21
         version: 2.0.0-rc.21(vuepress@2.0.0-rc.9(@vuepress/bundler-vite@2.0.0-rc.9(@types/node@24.13.3)(sass@1.77.2))(vue@3.4.27))

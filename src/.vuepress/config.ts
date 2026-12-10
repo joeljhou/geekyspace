@@ -7,6 +7,7 @@ import {commentPlugin} from "vuepress-plugin-comment2";
 import {docSearchLocales} from "./config/docSearchLocales";
 import {obsidianCalloutsPlugin} from "./plugins/obsidianCallouts";
 import {resolveRelativeMarkdownLinksPlugin} from "./plugins/resolveRelativeMarkdownLinks";
+import {svgDataImagesPlugin} from "./plugins/svgDataImages";
 
 import theme from "./theme.js";
 
@@ -19,6 +20,7 @@ export default defineUserConfig({
     plugins: [
         obsidianCalloutsPlugin(),
         resolveRelativeMarkdownLinksPlugin(),
+        svgDataImagesPlugin(),
         // 重定向示例
         redirectPlugin({
             config: {

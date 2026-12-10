@@ -18,6 +18,7 @@
     "@vuepress/plugin-docsearch": "2.0.0-rc.21",
     "@vuepress/plugin-feed": "2.0.0-rc.21",
     "@vuepress/plugin-google-analytics": "2.0.0-rc.21",
+    "@vuepress/plugin-photo-swipe": "2.0.0-rc.21",
     "@vuepress/plugin-redirect": "2.0.0-rc.21",
     "mermaid": "^11.4.1",
     "vue": "^3.4.27",

@@ -58,6 +58,39 @@ html[data-theme] mark {
   background-color: var(--theme-color-mask);
 }
 
+// 修改内嵌 SVG 图片样式
+img[src^="data:image/svg+xml" i] {
+  // 正文按原比例缩放，窄屏上随正文收窄。
+  .theme-hope-content & {
+    max-width: min(100%, 400px);
+    height: auto;
+  }
+
+  // 放大预览给透明 SVG 铺底色。
+  .pswp &.pswp__img {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    filter: none;
+  }
+
+  // 夜间模式下，正文和预览共用配色。
+  html[data-theme="dark"] .theme-hope-content &,
+  html[data-theme="dark"] .pswp &.pswp__img {
+    background-color: #eef2f7;
+    // 反色后校正色相，保留图中的颜色区分。
+    filter: invert(0.92) hue-rotate(180deg);
+  }
+}
+
+// 内嵌 SVG 的放大预览遮罩
+.pswp:has(.pswp__item[aria-hidden="false"] .pswp__img[src^="data:image/svg+xml" i]) {
+  --pswp-bg: #18212d;
+
+  html[data-theme="dark"] & {
+    --pswp-bg: #080d15;
+  }
+}
+
 // 修改 “表格” 样式
 table {
   // 默认情况下，“表格” 宽度不会占满整个屏幕，这里设置为 100%
