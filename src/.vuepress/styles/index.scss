@@ -1,6 +1,6 @@
 @use "obsidian-callouts";
 
-// fix：解决新版Chrome字体加粗
+// 全站字体与字形平滑
 body {
   font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -8,15 +8,31 @@ body {
   font-size: 16px;
 }
 
+// 夜间的导航、侧栏和正文共用页面底色。
+html[data-theme="dark"] {
+  --bg-color: #22272e;
+  --navbar-bg-color: var(--bg-color);
+  --sidebar-bg-color: var(--bg-color);
+  --bg-color-back: var(--bg-color);
+  --bg-color-float: #2b313a;
+  --text-color: #e6edf3;
+  --grey3: var(--text-color);
+  --dark-grey: var(--text-color);
+  --light-grey: var(--text-color);
+}
+
+html[data-theme="light"] {
+  --light-grey: #2c3e50;
+}
+
 // 导航栏
 #navbar {
   border-bottom: 1px solid var(--border-color);
 
-  // 去掉父级标题“文本转换为大写字母”
+  // 菜单标题保留原大小写。
   .dropdown-subtitle {
     text-transform: none;
   }
-
 }
 
 // 侧边栏
@@ -24,9 +40,8 @@ body {
   border-right: 1px solid var(--border-color);
   font-size: 0.86em;
   scrollbar-color: var(--border-color);
-  //padding-inline-start: 0;
 
-  // 父级目录字体加粗
+  // 突出侧栏分组标题。
   .vp-sidebar-title {
     font-weight: 700;
   }
@@ -37,57 +52,61 @@ body {
   margin-top: 20px;
 }
 
-/**
- * ========== Markdown 样式 ==========
- */
-// 修改 > 块引用 样式
-html[data-theme] blockquote {
-  border-left: 4px solid var(--theme-color-dark);
-  padding: 10px 15px;
-  color: var(--text-color);
-  background-color: var(--theme-color-mask);
+// 夜间稍微提亮项目卡片背景。
+html[data-theme="dark"] .vp-project-panel .vp-project-card {
+  background-image: linear-gradient(#ffffff0d, #ffffff0d);
 }
 
-// 修改 `标记` 样式
-html[data-theme] mark {
-  border-radius: 2px;
-  padding: 2px 4px;
-  margin: 0 2px;
-  font-weight: 500;
-  color: var(--text-color);
-  background-color: var(--theme-color-mask);
+// 让从 Obsidian 粘贴的 HTML 使用博客的边框色。
+.theme-hope-content {
+  --background-modifier-border: var(--border-color);
 }
 
-// 正文行内代码用橙色，表格内的行内代码保留原配色。
+// 引用和高亮共用主题底色。
+html[data-theme] {
+  blockquote, mark {
+    color: var(--text-color);
+    background-color: var(--theme-color-mask);
+  }
+
+  blockquote {
+    border-left: 4px solid var(--theme-color-dark);
+    padding: 10px 15px;
+  }
+
+  mark {
+    border-radius: 2px;
+    padding: 2px 4px;
+    margin: 0 2px;
+    font-weight: 500;
+  }
+}
+
+// 正文行内代码，链接优先使用链接颜色。
 .theme-hope-content code:not(pre code, table code) {
-  padding: 0.1rem 0.25rem;
-  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+
+  html[data-theme] & {
+    background-color: rgb(255 145 70 / 5%);
+
+    &:is(a code) {
+      color: inherit;
+    }
+  }
 
   html[data-theme="light"] & {
-    color: #d9712b;
-    background-color: #f8f8f8;
+    color: #b34d12;
   }
 
   html[data-theme="dark"] & {
     color: #eab687;
-    background-color: #292c33;
-  }
-
-  &:is(a code) {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
   }
 }
 
-html[data-theme="dark"] .theme-hope-content table {
-  code:not(pre code) {
-    color: var(--text-color);
-    background-color: color-mix(in srgb, var(--text-color) 12%, transparent);
-  }
-
-  a code:not(pre code) {
-    color: color-mix(in srgb, var(--theme-color) 65%, var(--text-color));
-  }
+// 夜间降低普通图片亮度，内嵌 SVG 使用自己的配色。
+html[data-theme="dark"] img {
+  filter: brightness(0.7);
+  transition: filter 0.3s ease-in-out;
 }
 
 // 修改内嵌 SVG 图片样式
@@ -123,13 +142,14 @@ img[src^="data:image/svg+xml" i] {
   }
 }
 
-// 修改 “表格” 样式
+// Markdown 表格
 table {
   // 小表格随内容定宽，宽表格在正文范围内横向滚动。
   display: block;
   width: fit-content;
   max-width: 100%;
   overflow-x: auto;
+  scrollbar-width: thin;
   border-radius: 1px;
   margin: 0;
   font-size: 0.9rem;
@@ -139,6 +159,7 @@ table {
     padding: 0.4rem 0.75rem;
   }
 
+  // 表头跟随主题色，夜间与页面背景混合。
   th {
     text-align: left;
     color: #fff;
@@ -150,68 +171,63 @@ table {
 
     a {
       color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 0.15em;
     }
   }
 
-  // 桌面优先在单元格内换行，手机保留完整的长标识符供横向滚动查看。
-  @media (min-width: 720px) {
-    th, td, code {
-      overflow-wrap: anywhere;
+  // 表头链接常驻下划线，其余链接在悬停和聚焦时显示。
+  th a, a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  // 行内块代码需要单独继承链接的下划线。
+  a:is(:hover, :focus-visible) code:not(pre code) {
+    text-decoration: inherit;
+  }
+
+  // 短代码按内容定宽，长代码在约 32 个等宽字符处换行。
+  code:not(pre code) {
+    display: inline-block;
+    box-sizing: content-box;
+    width: max-content;
+    max-width: 32ch;
+    overflow-wrap: anywhere;
+    vertical-align: top;
+  }
+
+  // 夜间表格代码使用中性色，代码链接沿用主题色。
+  html[data-theme="dark"] .theme-hope-content & {
+    code:not(pre code) {
+      color: var(--text-color);
+      background-color: color-mix(in srgb, var(--text-color) 12%, transparent);
+    }
+
+    a code:not(pre code) {
+      color: color-mix(in srgb, var(--theme-color) 65%, var(--text-color));
     }
   }
 
-  tbody tr:nth-child(odd) {
-    background-color: var(--theme-color-mask);
-  }
-
-  // 鼠标悬停时突出当前行。
-  tbody tr:hover {
-    html[data-theme=light] & {
-      background-color: #ebebeb;
+  // 斑马纹和悬停高亮用于区分表格行。
+  tbody tr {
+    &:nth-child(odd) {
+      background-color: var(--theme-color-mask);
     }
 
-    html[data-theme=dark] & {
-      background-color: #30363d;
+    &:hover {
+      html[data-theme="light"] & {
+        background-color: #ebebeb;
+      }
+
+      html[data-theme="dark"] & {
+        background-color: #30363d;
+      }
     }
   }
 
-  // 去除“表格”的边框，看起来更加美观
+  // 只保留横向分隔线。
   thead, tbody, tfoot, tr, td, th {
     border-width: 0 0 1px 0;
   }
-}
-
-// 视觉优化 “夜间模式”
-html[data-theme=dark] {
-  --bg-color: #22272e; /*页面背景颜色*/
-  --navbar-bg-color: #22272e; /*导航栏背景颜色*/
-  --sidebar-bg-color: #22272e; /*侧边栏背景颜色*/
-  --bg-color-back: #22272e; /*首页页背景颜色*/
-  --bg-color-float: #2b313a; /*首页卡片背景颜色*/
-
-  --text-color: #e6edf3; /*页面字体颜色*/
-  --grey3: #e6edf3; /*首页项目卡片字体颜色*/
-  --dark-grey: #e6edf3; /*图标文字颜色*/
-  --light-grey: #e6edf3; /*图标文字颜色*/
-}
-
-html[data-theme=light] {
-  //--dark-grey: #2c3e50; /*图标文字颜色*/
-  --light-grey: #2c3e50; /*图标文字颜色*/
-}
-
-// 仅稍微提亮夜间项目卡片背景，不影响分类、标签和卡片文字。
-html[data-theme=dark] .vp-project-panel .vp-project-card {
-  background-image: linear-gradient(#ffffff0d, #ffffff0d);
-}
-
-
-// 夜间模式下降低图片亮度
-html[data-theme="dark"] img {
-  filter: brightness(0.7); /* 适当降低亮度 */
-  transition: filter 0.3s ease-in-out;
 }
 
 // 将博主信息移动至文章列表的左侧
